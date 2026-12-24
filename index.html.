@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آيلا | Art &amp; Elegance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-color: #f5f5f5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            background-image: radial-gradient(circle at top, #1f1a0d 0%, #0f0f0f 70%);
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+        header p {
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            margin-top: 8px;
+            letter-spacing: 3px;
+        }
+        .ornament {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+        }
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+        }
+        .card-body {
+            padding: 18px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #b8860b, #d4af37);
+            color: #000;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+        }
+        .whatsapp-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            background-color: #0a0a0a;
+        }
+        footer .dev-credit {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+            direction: ltr;
+        }
+        footer .dev-credit span {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal img {
+            max-width: 95%;
+            max-height: 90%;
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: var(--gold);
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="ornament">✦ ❖ ✦</div>
+        <h1>أناقة تدوم</h1>
+        <p>Art &amp; Elegance • آيلا</p>
+        <div class="ornament">──────────</div>
+    </header>
+    <div class="container">
+        <div class="products-grid" id="gallery"></div>
+    </div>
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" src="" alt="عرض المنتج">
+    </div>
+    <footer>
+        <p class="dev-credit">Programmer &amp; Cybersecurity Engineer: <span>Abdeldaim Mohamed</span></p>
+    </footer>
+    <script>
+        const whatsappNumber = "249918939989";
+        const products = [
+            { id: 1, name: "طقم التقديم الملكي (أحمر وذهبي)", img: "images/1.jpg" },
+            { id: 2, name: "طقم الضيافة الأبيض مع مبخرة", img: "images/2.jpg" },
+            { id: 3, name: "طقم مبخرة وعلبة وردة (أسود وذهبي)", img: "images/3.jpg" },
+            { id: 4, name: "تصميم مميز (روان - آيلا)", img: "images/4.jpg" },
+            { id: 5, name: "طقم ديكور ومبخرة (أبيض وأسود وذهبي)", img: "images/5.jpg" },
+            { id: 6, name: "طقم مبخرة اللهم بارك هذا البيت (أبيض)", img: "images/6.jpg" },
+            { id: 7, name: "طقم الستاند الخشبي الفاخر (أحمر)", img: "images/7.jpg" },
+            { id: 8, name: "طقم ضيافة آيلا المميز", img: "images/8.jpg" },
+            { id: 9, name: "مجموعة مباخر الغزال الملكية (أسود)", img: "images/9.jpg" },
+            { id: 10, name: "مبخرة أم الدكتورة (إصدار خاص)", img: "images/10.jpg" },
+            { id: 11, name: "مجموعة أطباق وقواعد ديكور (أبيض)", img: "images/11.jpg" },
+            { id: 12, name: "الطقم المتكامل الفاخر (أبيض وأسود وذهبي)", img: "images/12.jpg" },
+            { id: 13, name: "طقم الصدف والمبخرة الذهبية", img: "images/13.jpg" },
+            { id: 14, name: "طقم صينية الضيافة المزدوج", img: "images/14.jpg" },
+            { id: 15, name: "طقم القوارير الكريستال والمبخرة", img: "images/15.jpg" },
+            { id: 16, name: "طقم مبخرة ووردة زرقاء (أسود وذهبي)", img: "images/16.jpg" },
+            { id: 17, name: "تصميم آيلا الخاص (أناقة تدوم)", img: "images/17.jpg" }
+        ];
+        const gallery = document.getElementById("gallery");
+        products.forEach(item => {
+            const message = `السلام عليكم، مرحباً مندوب آيلا (Art & Elegance). أود الاستفسار وطلب المنتج التالي:\n- اسم المنتج: ${item.name}\n- رقم الكود: #${item.id}`;
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${item.img}" alt="${item.name}" onclick="openModal('${item.img}')">
+                <div class="card-body">
+                    <h3 class="card-title">${item.name}</h3>
+                    <a class="whatsapp-btn" href="${whatsappUrl}" target="_blank">اطلب عبر واتساب المندوب</a>
+                </div>
+            `;
+            gallery.appendChild(card);
+        });
+        function openModal(src) {
+            document.getElementById("modalImg").src = src;
+            document.getElementById("imageModal").style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>
